@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sensi 7 - Gerador de Sensibilidade</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #111827;
+  color: white;
+  text-align: center;
+}
+
+.container {
+  max-width: 450px;
+  margin: auto;
+  padding: 25px;
+}
+
+h1 {
+  font-size: 32px;
+  margin-bottom: 5px;
+}
+
+p {
+  color: #aaa;
+}
+
+.box {
+  background: #1f2937;
+  padding: 20px;
+  border-radius: 18px;
+  margin-top: 20px;
+}
+
+select, button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+  border-radius: 10px;
+  border: none;
+  font-size: 16px;
+}
+
+button {
+  background: #22c55e;
+  color: white;
+  font-weight: bold;
+}
+
+.resultado {
+  margin-top: 20px;
+  font-size: 20px;
+  line-height: 1.8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🎯 SENSI 7</h1>
+<p>Gerador de Sensibilidade para Free Fire</p>
+
+<div class="box">
+
+<select id="arma">
+<option value="geral">Geral</option>
+<option value="m1014">M1014</option>
+<option value="ump">UMP</option>
+<option value="desert">Desert Eagle</option>
+<option value="xm8">XM8</option>
+</select>
+
+<select id="estilo">
+<option value="capa">Só capa</option>
+<option value="equilibrada">Equilibrada</option>
+<option value="precisao">Precisão</option>
+</select>
+
+<button onclick="gerar()">GERAR SENSIBILIDADE 🔥</button>
+
+<div class="resultado" id="resultado">
+Sua sensibilidade aparecerá aqui.
+</div>
+
+</div>
+
+</div>
+
+<script>
+function gerar() {
+
+let arma = document.getElementById("arma").value;
+let estilo = document.getElementById("estilo").value;
+
+let geral, red, x2, x4, awm, olhadinha;
+
+if (estilo === "capa") {
+  geral = Math.floor(Math.random() * 11) + 90;
+  red = Math.floor(Math.random() * 11) + 85;
+  x2 = Math.floor(Math.random() * 11) + 80;
+  x4 = Math.floor(Math.random() * 11) + 75;
+  awm = Math.floor(Math.random() * 11) + 65;
+  olhadinha = Math.floor(Math.random() * 11) + 85;
+}
+
+else if (estilo === "precisao") {
+  geral = Math.floor(Math.random() * 11) + 80;
+  red = Math.floor(Math.random() * 11) + 75;
+  x2 = Math.floor(Math.random() * 11) + 70;
+  x4 = Math.floor(Math.random() * 11) + 65;
+  awm = Math.floor(Math.random() * 11) + 55;
+  olhadinha = Math.floor(Math.random() * 11) + 75;
+}
+
+else {
+  geral = Math.floor(Math.random() * 11) + 85;
+  red = Math.floor(Math.random() * 11) + 80;
+  x2 = Math.floor(Math.random() * 11) + 75;
+  x4 = Math.floor(Math.random() * 11) + 70;
+  awm = Math.floor(Math.random() * 11) + 60;
+  olhadinha = Math.floor(Math.random() * 11) + 80;
+}
+
+document.getElementById("resultado").innerHTML =
+"🎯 <b>Sua Sensi:</b><br><br>" +
+"Geral: " + geral + "<br>" +
+"Ponto Vermelho: " + red + "<br>" +
+"Mira 2x: " + x2 + "<br>" +
+"Mira 4x: " + x4 + "<br>" +
+"Mira AWM: " + awm + "<br>" +
+"Olhadinha: " + olhadinha + "<br><br>" +
+"🔫 Arma: " + arma.toUpperCase();
+
+}
+</script>
+
+</body>
+</html>
